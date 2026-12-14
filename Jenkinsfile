@@ -1,4 +1,4 @@
-@Library('my-shared-lib')
+@Library('my-shared-lib') _
 pipeline {
     agent any
     tools {
@@ -15,15 +15,10 @@ pipeline {
             steps {
                 mavenBuild()
             }
-        }
-        stage ('publish to nexus') {
-            steps {
-                sh 'mvn deploy'
-            }
-        }       
+        }      
         stage ('post-build') {
             steps {
-                echo "build and publish completed successfully"
+                echo "build successfully"
             }
         }
     }
